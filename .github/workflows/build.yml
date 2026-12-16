@@ -11,13 +11,12 @@ jobs:
         with: { gradle-version: '8.7' }
       - name: Build
         run: |
-          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
-          find . -type f -not -path './.git/*'
           f=$(find . -name settings.gradle | head -n1)
-          if [ -z "$f" ]; then echo "THIEU FILE settings.gradle"; exit 1; fi
           cd "$(dirname "$f")"
           gradle assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/XiaoZhiViet.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: XiaoZhiViet-apk
-          path: '**/app-debug.apk'
+          path: XiaoZhiViet.apk
+          if-no-files-found: error
